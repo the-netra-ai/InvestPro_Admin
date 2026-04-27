@@ -106,11 +106,6 @@ body {
   filter: drop-shadow(0 0 4px rgba(93, 241, 215, 0.45));
 }
 
-.brand-logo-svg {
-  width: 18px;
-  height: 18px;
-}
-
 .brand-logo-img {
   width: 48px;
   height: 48px;
@@ -179,13 +174,6 @@ body {
   background: linear-gradient(180deg, #31c2bb, #9ddf79);
   border: 1px solid rgba(160, 238, 170, 0.45);
   text-shadow: 0 1px 0 rgba(0, 0, 0, 0.32);
-}
-
-.hint-text {
-  margin: 12px 0 0;
-  text-align: center;
-  color: #85a7c8;
-  font-size: 12px;
 }
 
 .error-text {
@@ -390,16 +378,6 @@ body {
   margin-top: 16px;
 }
 
-.panel-label {
-  margin: 0 0 6px;
-  color: #9dc8e5;
-  font-size: 12px;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-
 .table-card table {
   width: 100%;
   border-collapse: separate;
@@ -462,25 +440,6 @@ body {
   white-space: nowrap;
 }
 
-.badge {
-  padding: 4px 8px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.badge-profit {
-  background: rgba(66, 220, 170, 0.16);
-  border: 1px solid rgba(66, 220, 170, 0.4);
-  color: #75ffd2;
-}
-
-.badge-capital {
-  background: rgba(255, 194, 74, 0.12);
-  border: 1px solid rgba(255, 194, 74, 0.35);
-  color: #ffd783;
-}
-
 .btn-success {
   background: linear-gradient(180deg, rgba(103, 237, 195, 0.92), rgba(63, 193, 150, 0.88));
   color: #03251c;
@@ -502,11 +461,6 @@ body {
   border-radius: 10px;
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
-}
-
-.full-width {
-  width: 100%;
-  margin-top: 8px;
 }
 
 .empty-state {
