@@ -1,13 +1,8 @@
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { req } from "../api";
 
 export default function AdminDashboard({ onLogout }) {
   const getRowId = (row) => row?.id || row?._id;
-  const formatDateTime = (value) => {
-    const t = Date.parse(value);
-    if (!Number.isFinite(t)) return value || "-";
-    return new Date(t).toLocaleString();
-  };
   const formatDateOnly = (value) => {
     const t = Date.parse(value);
     if (!Number.isFinite(t)) return value || "-";
@@ -23,11 +18,6 @@ export default function AdminDashboard({ onLogout }) {
     const direct = takeArray(root) || takeArray(fromEnvelope);
     if (direct) return direct;
 
-    // Common patterns:
-    // - { data: { history: [...] } }
-    // - { data: { rows/items: [...] } }
-    // - { data: { investments: [...], withdrawals: [...] } }
-    // - { data: { history: { investments: [...], withdrawals: [...] } } }
     const obj = takeObject(fromEnvelope) || takeObject(root);
     if (!obj) return [];
 
@@ -181,8 +171,7 @@ export default function AdminDashboard({ onLogout }) {
       const data = await req("/api/admin/pending");
       const rows = Array.isArray(data) ? data : data.data || [];
       setPending((Array.isArray(rows) ? rows : []).filter(isInvestmentPending));
-    } catch (e) {
-      console.error(e);
+    } catch {
       setPending([]);
     }
   };
@@ -192,19 +181,7 @@ export default function AdminDashboard({ onLogout }) {
       const data = await req("/api/admin/history");
       const rows = normalizeAdminHistoryRows(data);
       setAdminHistory(rows);
-
-      if (import.meta?.env?.DEV) {
-        console.info("[admin] /api/admin/history raw response keys", Object.keys(data || {}));
-        console.info("[admin] /api/admin/history raw response", data);
-        console.info("[admin] /api/admin/history normalized rows length", rows.length);
-        const first = rows?.[0];
-        if (first) {
-          console.info("[admin] /api/admin/history sample row keys", Object.keys(first));
-          console.info("[admin] /api/admin/history sample row", first);
-        }
-      }
-    } catch (e) {
-      console.error(e);
+    } catch {
       setAdminHistory([]);
       setPendingWithdrawals([]);
     }
@@ -216,8 +193,7 @@ export default function AdminDashboard({ onLogout }) {
       const rows = normalizeWithdrawRows(data);
       setAllWithdrawals(rows);
       setPendingWithdrawals(rows.filter((row) => getStatus(row) === "pending"));
-    } catch (e) {
-      console.error(e);
+    } catch {
       setAllWithdrawals([]);
       setPendingWithdrawals([]);
     }
@@ -227,8 +203,7 @@ export default function AdminDashboard({ onLogout }) {
     try {
       const data = await req("/api/admin/stats");
       setStatsData(data?.data || {});
-    } catch (e) {
-      console.error(e);
+    } catch {
       setStatsData({});
     }
   };
@@ -299,16 +274,6 @@ export default function AdminDashboard({ onLogout }) {
 
   const PAGE_SIZE = 10;
   const PENDING_PAGE_SIZE = 5;
-  const pagedWithdrawalHistory = useMemo(() => {
-    const start = earningsPage * PAGE_SIZE;
-    return withdrawalHistory.slice(start, start + PAGE_SIZE);
-  }, [withdrawalHistory, earningsPage]);
-  const pagedAdminHistory = useMemo(() => {
-    const start = adminHistoryPage * PAGE_SIZE;
-    return investmentHistory.slice(start, start + PAGE_SIZE);
-  }, [investmentHistory, adminHistoryPage]);
-  const totalEarningsPages = Math.max(1, Math.ceil(withdrawalHistory.length / PAGE_SIZE));
-  const totalAdminHistoryPages = Math.max(1, Math.ceil(investmentHistory.length / PAGE_SIZE));
   const pagedPendingInvestments = useMemo(() => {
     const start = pendingInvPage * PENDING_PAGE_SIZE;
     return pending.slice(start, start + PENDING_PAGE_SIZE);
@@ -349,7 +314,6 @@ export default function AdminDashboard({ onLogout }) {
       else alert("Updated successfully");
       await loadStats();
     } catch (e) {
-      console.error(e);
       alert(e.message || "Request failed");
       if (selected) {
         setPending((prev) => [selected, ...prev]);
@@ -372,7 +336,6 @@ export default function AdminDashboard({ onLogout }) {
       await loadStats();
       await loadAdminWithdrawals();
     } catch (e) {
-      console.error(e);
       alert(e.message || "Request failed");
       if (selected) setPendingWithdrawals((prev) => [selected, ...prev]);
     } finally {

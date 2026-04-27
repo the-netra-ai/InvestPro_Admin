@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import AdminDashboard from "./pages/AdminDashboard";
 import { req } from "./api";
 import brandLogo from "./assets/logo.png";
@@ -13,10 +13,9 @@ function Login({ onDone }) {
     try {
       setError("");
       const normalizedEmail = String(email || "").trim().toLowerCase();
-      const normalizedPassword = String(password || "");
       const data = await req("/api/login", {
         method: "POST",
-        body: JSON.stringify({ email: normalizedEmail, password: normalizedPassword })
+        body: JSON.stringify({ email: normalizedEmail, password: String(password || "") })
       });
       const resolvedRole = String(data?.data?.role || data?.data?.user?.role || data?.role || data?.user?.role || "").toLowerCase().trim();
       if (resolvedRole && resolvedRole !== "admin") throw new Error("Admin account required");
